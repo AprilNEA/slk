@@ -35,6 +35,8 @@ Replace the conversation ID with one from your workspace. Login reads credential
 
 Run `slk mcp --profile work` for read-only stdio tools bound to one identity. Remote MCP adds authenticated HTTP and optional writes/file transfers. Mandatory Amp dialogs require a stored remote MCP definition and credentials isolated from the agent; a Skill URL alone is insufficient. See [MCP setup and data-use boundaries](docs/mcp.md). HTTP support requires a build from this checkout until a release includes it.
 
+Coding agents can follow the [slk Skill](skills/slk/SKILL.md) for read limits and conversational write approval. Install it with `amp skill add AprilNEA/slk/skills/slk` or copy the directory into your agent's skills directory.
+
 Command references: [messages](docs/messages.md), [users](docs/users.md), [conversations](docs/conversations.md), [files](docs/files.md), [Canvas](docs/canvas.md), and the [slackcli compatibility subset](docs/compatibility.md). See [development](docs/development.md) for module ownership, checks, and acceptance limits.
 
 ## License
