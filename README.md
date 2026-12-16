@@ -33,7 +33,7 @@ Replace the conversation ID with one from your workspace. Login reads credential
 
 `--dry-run` makes no write request. Actual non-interactive or JSON writes require both `--profile` and `--yes`. Reads return one page by default; `--all --max-pages 5` opts into bounded pagination. Requests never retry automatically. When a write has an unknown outcome, check Slack before repeating it.
 
-Run `slk mcp --profile work` for read-only stdio tools bound to one identity. Remote MCP adds authenticated HTTP and optional writes/file transfers. Mandatory Amp dialogs require a stored remote MCP definition and credentials isolated from the agent; a Skill URL alone is insufficient. See [MCP setup and data-use boundaries](docs/mcp.md). HTTP support requires a build from this checkout until a release includes it.
+Run `slk mcp --profile work` for read-only stdio tools bound to one identity. Remote MCP adds authenticated HTTP and optional writes/file transfers. Mandatory Amp dialogs require a stored remote MCP definition and credentials isolated from the agent; a Skill URL alone is insufficient. See [MCP setup and data-use boundaries](docs/mcp.md).
 
 Coding agents can follow the [slk Skill](skills/slk/SKILL.md) for read limits and conversational write approval. Install it with `amp skill add AprilNEA/slk/skills/slk` or copy the directory into your agent's skills directory.
 

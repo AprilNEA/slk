@@ -19,7 +19,7 @@ slk mcp --profile work --session-env SLK_SESSION \
   --allow-writes
 ```
 
-Replace the address and hostname for your deployment. Use a build containing HTTP support; the published `0.0.2` binary provides read-only stdio only. slk does not install a daemon, terminate TLS, provision a hostname, or deploy the service. Use a process supervisor to run the service. Keep the plaintext listener private and expose only `https://slk.example.com/mcp` through the trusted proxy.
+Replace the address and hostname for your deployment. HTTP support requires slk 0.0.3 or later. slk does not install a daemon, terminate TLS, provision a hostname, or deploy the service. Use a process supervisor to run the service. Keep the plaintext listener private and expose only `https://slk.example.com/mcp` through the trusted proxy.
 
 `--listen` requires both `--bearer-token-env` and at least one `--allowed-host`. Repeat `--allowed-host` for additional authorities. A hostname without a port accepts that host on any port; an explicit port restricts the matching `Host` header to that port. Configure the proxy to preserve an accepted `Host`, the `Authorization` header, and the MCP headers. The server authenticates every request, including existing-session GET, POST, and DELETE requests. Every present `Origin` header is rejected; this endpoint is for server-to-server clients, not browser JavaScript.
 
