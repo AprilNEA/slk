@@ -20,7 +20,7 @@ const APP_ID: &str = env!("CARGO_PKG_NAME");
 
 fn initialize_tls() {
     // Rustls shares one provider across the SDK and file transfers; preserve an installed provider.
-    match rustls::crypto::ring::default_provider().install_default() {
+    match rustls::crypto::aws_lc_rs::default_provider().install_default() {
         Ok(()) | Err(_) => (),
     }
 }

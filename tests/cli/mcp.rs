@@ -195,7 +195,7 @@ async fn mcp_http_requires_explicit_authentication_hosts_and_valid_options() {
 
 #[tokio::test]
 async fn mcp_http_process_preserves_write_approval_metadata_and_identity_binding() {
-    match rustls::crypto::ring::default_provider().install_default() {
+    match rustls::crypto::aws_lc_rs::default_provider().install_default() {
         Ok(()) | Err(_) => (),
     }
     let home = tempfile::tempdir().unwrap();
