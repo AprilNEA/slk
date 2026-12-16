@@ -54,7 +54,7 @@ jobs:
       - name: Install toolchain
         run: rustup toolchain install
       - name: Install cargo-dist
-        uses: taiki-e/install-action@3a3daafd3b7f23b8f65d9f5ba2db203fb59b79e2
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
         with:
           tool: cargo-dist@${{ needs.plan.outputs.dist-version }}
       - name: Build archive
