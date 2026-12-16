@@ -153,7 +153,7 @@ pub(crate) enum Error {
     #[error("Editing or deleting requires a message authored by the selected identity.")]
     MessageNotOwned,
     #[error(
-        "Only messages authored by the selected user or bot without attachments, files, or event subtypes can be modified. Editing blocks requires --blocks-file; deleting blocks is not supported."
+        "Only messages authored by the selected user or bot without attachments, files, or event subtypes can be modified. Replacing a message that has blocks requires --blocks-file."
     )]
     MessageNotText,
     #[error("Message text exceeds the single-message limit of {limit} Unicode characters.")]

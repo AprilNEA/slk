@@ -241,20 +241,19 @@ impl Change {
             {
                 return Err(Error::MessageNotOwned);
             }
-            let explicit_blocks = matches!(
+            // A plain-text edit would silently drop existing blocks. Deletion removes the whole
+            // message, including the rich_text blocks that Slack adds to ordinary messages.
+            let text_edit = matches!(
                 self,
                 Self::Edit {
-                    content: Content {
-                        blocks: Some(_),
-                        ..
-                    }
+                    content: Content { blocks: None, .. }
                 }
             );
             let has_blocks =
                 target.message.blocks.as_ref().is_some_and(|blocks| {
                     blocks.as_array().is_none_or(|blocks| !blocks.is_empty())
                 });
-            if !target.editable || (has_blocks && !explicit_blocks) {
+            if !target.editable || (has_blocks && text_edit) {
                 return Err(Error::MessageNotText);
             }
         }

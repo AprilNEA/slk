@@ -250,7 +250,10 @@ async fn own_text_mutations_reject_other_authors_and_nontext_content_before_writ
             ("files", json!([{"id": "F1"}]), "unsupported_message"),
             ("subtype", json!("channel_join"), "unsupported_message"),
             ("subtype", json!("future_event"), "unsupported_message"),
-        ] {
+        ]
+        .into_iter()
+        .filter(|(field, ..)| command == "edit" || *field != "blocks")
+        {
             let server = MockServer::start().await;
             identity(&server).await;
             let mut message =
@@ -282,6 +285,46 @@ async fn own_text_mutations_reject_other_authors_and_nontext_content_before_writ
             assert_eq!(server.received_requests().await.unwrap().len(), 2);
         }
     }
+}
+
+#[tokio::test]
+async fn delete_removes_own_messages_that_carry_slack_rich_text_blocks() {
+    let credentials = Credentials::parse(Kind::User, r#"{"token":"xoxp-test"}"#).unwrap();
+    let server = MockServer::start().await;
+    identity(&server).await;
+    let message = json!({
+        "ts": "1700000000.000001", "user": "W87654321", "text": "hello",
+        "blocks": [{"type": "rich_text", "block_id": "a1", "elements": [{"type": "rich_text_section", "elements": [{"type": "text", "text": "hello"}]}]}]
+    });
+    Mock::given(path("/api/conversations.history"))
+        .respond_with(
+            ResponseTemplate::new(200).set_body_json(json!({"ok": true, "messages": [message]})),
+        )
+        .expect(1)
+        .mount(&server)
+        .await;
+    Mock::given(path("/api/chat.delete"))
+        .respond_with(
+            ResponseTemplate::new(200)
+                .set_body_json(json!({"ok": true, "channel": "C1", "ts": "1700000000.000001"})),
+        )
+        .expect(1)
+        .mount(&server)
+        .await;
+    let args = [
+        "delete",
+        "https://team.slack.com/archives/C1/p1700000000000001",
+        "--profile",
+        "work",
+        "--yes",
+    ];
+    let result = execute(prepare(&args, Kind::User).unwrap(), &server, &credentials)
+        .await
+        .unwrap();
+    let result = serde_json::to_value(result).unwrap();
+    assert_eq!(result["action"], "delete");
+    assert_eq!(result["channel_id"], "C1");
+    assert_eq!(result["ts"], "1700000000.000001");
 }
 
 #[tokio::test]
