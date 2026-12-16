@@ -1,0 +1,7 @@
+[advisories]
+ignore = [
+    # chrono is unmaintained and has no patched version. oauth2 5.0.0, the latest
+    # release, requires chrono. Remove this entry after an oauth2 release includes
+    # https://github.com/ramosbugs/oauth2-rs/pull/355, which replaces chrono with jiff.
+    "RUSTSEC-2026-0543",
+]
